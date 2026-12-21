@@ -7,108 +7,123 @@
   <meta name="description" content="Boda de Blanca Palazuelo y Béla von Ullmann · Palacio de Galiana, Toledo · 23 de octubre de 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header class="nav">
-    <nav class="nav__side">
-      <a href="#boda">La boda</a>
-      <a href="#programa">Programa</a>
-    </nav>
-    <a class="nav__mark" href="#inicio">B &amp; B</a>
-    <nav class="nav__side nav__side--right">
-      <a href="#toledo">Toledo</a>
-      <a href="#confirmar">Confirmar</a>
-    </nav>
+  <!-- Cabecera fija -->
+  <header class="bar">
+    <a class="bar__mark" href="#inicio">B &amp; B</a>
+    <button class="bar__menu mono" id="menu-open" aria-expanded="false" aria-controls="menu">[ Menú ]</button>
   </header>
 
+  <!-- Menú a pantalla completa -->
+  <nav class="menu" id="menu" aria-hidden="true">
+    <button class="menu__close mono" id="menu-close">[ Cerrar ]</button>
+    <ol>
+      <li><a href="#boda"><span class="mono">01</span>La boda</a></li>
+      <li><a href="#programa"><span class="mono">02</span>El fin de semana</a></li>
+      <li><a href="#toledo"><span class="mono">03</span>Toledo</a></li>
+      <li><a href="#confirmar"><span class="mono">04</span>Confirmar</a></li>
+    </ol>
+    <p class="menu__foot mono">23 · 10 · 2027 — Palacio de Galiana, Toledo</p>
+  </nav>
+
   <main>
-    <!-- INICIO -->
+    <!-- INICIO: portada partida -->
     <section class="hero" id="inicio">
-      <p class="hero__word" aria-hidden="true">BLANCA &amp; BÉLA</p>
-
-      <div class="labels">
-        <p class="mono">X.39°52′N<br>Y.4°01′W</p>
-        <p class="mono">Blanca Palazuelo<br>&amp; Béla von Ullmann</p>
-        <p class="mono">23.10.2027<br>Palacio de Galiana, Toledo</p>
-        <p class="mono labels__right">[<span id="cd-days">–</span> días]</p>
+      <div class="hero__left">
+        <figure class="framed">
+          <div class="framed__img palace-square" role="img" aria-label="Torres del Palacio de Galiana"></div>
+          <figcaption>Blanca y Béla se casan<br>en Toledo, el 23 de octubre de 2027</figcaption>
+        </figure>
       </div>
-
-      <h1 class="sr-only">Boda de Blanca y Béla, 23 de octubre de 2027, Palacio de Galiana, Toledo</h1>
-
-      <div class="labels labels--row">
-        <p class="mono">Save the date</p>
-        <p class="mono">Toledo × Galiana</p>
-        <p class="mono labels__right">[+]</p>
+      <div class="hero__right photo photo--fog">
+        <span class="photo__label mono">Foto 01</span>
       </div>
-
-      <div class="grid">
-        <figure class="tile tile--a"><span class="mono">Foto 01</span></figure>
-        <figure class="tile tile--b"><span class="mono">Foto 02</span></figure>
-        <figure class="tile tile--c"><span class="mono">Foto 03</span></figure>
-        <figure class="tile tile--d tile--palace"><span class="mono">Galiana</span></figure>
-        <figure class="tile tile--e"><span class="mono">Foto 04</span></figure>
-      </div>
+      <h1 class="hero__title hero__title--ink">Blanca <em>&amp;</em> Béla</h1>
+      <p class="hero__title hero__title--light" aria-hidden="true">Blanca <em>&amp;</em> Béla</p>
     </section>
 
+    <!-- INTRO -->
+    <section class="intro">
+      <p class="mono">Save the date</p>
+      <h2 class="display">Nos casamos</h2>
+      <p class="body">Queremos compartir con vosotros un fin de semana en Toledo: unos días para celebrar, pasear por la ciudad y estar juntos. Aquí iremos dejando todo lo que necesitáis saber.</p>
+      <p class="countdown mono"><span id="cd-days">–</span> días</p>
+    </section>
+
+    <!-- TIRAS DE IMAGEN -->
+    <section class="strips" aria-hidden="true">
+      <div class="strip strip--inset strip--1"></div>
+      <div class="strip strip--full strip--2"></div>
+      <div class="strip strip--inset strip--3"></div>
+    </section>
+    <p class="strips__caption"><em>Palacio de Galiana</em></p>
+
     <!-- LA BODA -->
-    <section class="split" id="boda">
-      <div class="split__col">
-        <p class="mono">01 — La boda</p>
-        <h2>Sábado<br>23 de octubre</h2>
+    <section class="section" id="boda">
+      <p class="mono">01 — La boda</p>
+      <h2 class="display">Sábado, 23 de octubre</h2>
+      <ol class="moments">
+        <li>
+          <p class="mono">17:00</p>
+          <h3>Ceremonia</h3>
+          <p class="italic">Iglesia, Toledo<br>dirección por confirmar</p>
+        </li>
+        <li>
+          <p class="mono">Después</p>
+          <h3>Celebración</h3>
+          <p class="italic">Palacio de Galiana<br>cóctel, cena y fiesta</p>
+        </li>
+        <li>
+          <p class="mono">04:00</p>
+          <h3>Autobuses</h3>
+          <p class="italic">Vuelta a Toledo<br>horarios y paradas, muy pronto</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROGRAMA: portada partida inversa -->
+    <section class="split" id="programa">
+      <div class="split__img photo photo--soft">
+        <span class="photo__label mono">Foto 02</span>
       </div>
-      <div class="split__col">
-        <dl class="rows">
-          <div><dt class="mono">17:00</dt><dd>Ceremonia<span>Iglesia · Toledo — dirección por confirmar</span></dd></div>
-          <div><dt class="mono">Después</dt><dd>Celebración<span>Palacio de Galiana — cóctel, cena y fiesta</span></dd></div>
-          <div><dt class="mono">04:00</dt><dd>Últimos autobuses<span>Vuelta a Toledo — horarios y paradas, pronto</span></dd></div>
+      <div class="split__text">
+        <p class="mono">02 — El fin de semana</p>
+        <h2 class="display display--sm">Jueves a domingo</h2>
+        <dl class="days">
+          <div><dt class="mono">Jueves 21</dt><dd><strong>Bienvenida</strong><em>Cóctel en el Cigarral de los Menores y cena en La Ermita</em></dd></div>
+          <div><dt class="mono">Viernes 22</dt><dd><strong>Toledo y preboda</strong><em>Un paseo por la ciudad por la mañana y preboda en el Cigarral El Carmen</em></dd></div>
+          <div><dt class="mono">Sábado 23</dt><dd><strong>La boda</strong><em>Ceremonia a las 17:00 y celebración en Galiana</em></dd></div>
+          <div><dt class="mono">Domingo 24</dt><dd><strong>Despedida</strong><em>Comida en El Cardenal</em></dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- PROGRAMA -->
-    <section class="block" id="programa">
-      <div class="block__head">
-        <p class="mono">02 — Programa</p>
-        <p class="mono">Jueves → Domingo</p>
-      </div>
-      <ol class="table">
-        <li><span class="mono">Jue 21</span><span>Bienvenida</span><span>Cóctel en el Cigarral de los Menores y cena en La Ermita</span></li>
-        <li><span class="mono">Vie 22</span><span>Toledo y preboda</span><span>Paseo por Toledo por la mañana · preboda en el Cigarral El Carmen</span></li>
-        <li><span class="mono">Sáb 23</span><span>La boda</span><span>Ceremonia a las 17:00 · celebración en el Palacio de Galiana</span></li>
-        <li><span class="mono">Dom 24</span><span>Despedida</span><span>Comida en El Cardenal</span></li>
-      </ol>
-    </section>
-
     <!-- TOLEDO -->
-    <section class="split" id="toledo">
-      <div class="split__col">
-        <p class="mono">03 — Toledo</p>
-        <h2>Cómo llegar<br>y dónde dormir</h2>
-      </div>
-      <div class="split__col">
-        <p class="text">Toledo está a 33 minutos de Madrid en AVE desde Atocha, o a una hora en coche.</p>
-        <p class="text">Muy pronto os pondremos aquí los hoteles recomendados.</p>
-      </div>
+    <section class="section" id="toledo">
+      <p class="mono">03 — Toledo</p>
+      <h2 class="display">Cómo llegar</h2>
+      <p class="body">Toledo está a treinta y tres minutos de Madrid en AVE desde Atocha, o a una hora en coche. Muy pronto os pondremos aquí los hoteles que os recomendamos.</p>
     </section>
 
     <!-- CONFIRMAR -->
-    <section class="block block--center" id="confirmar">
+    <section class="section section--rsvp" id="confirmar">
       <p class="mono">04 — RSVP</p>
-      <h2>Confirmar asistencia</h2>
-      <p class="text">Muy pronto podréis confirmar aquí.</p>
+      <h2 class="display">Confirmar asistencia</h2>
+      <p class="body"><em>Muy pronto podréis confirmar aquí.</em></p>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="labels">
-      <p class="mono">23.10.2027</p>
-      <p class="mono">Palacio de Galiana, Toledo</p>
-      <p class="mono labels__right">B &amp; B</p>
+    <p class="footer__word">Blanca <em>&amp;</em> Béla</p>
+    <div class="footer__row mono">
+      <span>23 · 10 · 2027</span>
+      <span>Palacio de Galiana</span>
+      <span>Toledo</span>
     </div>
-    <p class="footer__word" aria-hidden="true">GALIANA</p>
   </footer>
 
   <script src="script.js"></script>

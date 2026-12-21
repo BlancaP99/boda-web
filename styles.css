@@ -16,7 +16,7 @@ body {
 }
 /* papel de acuarela fijo detrás de todo, con un velo cálido muy suave */
 body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .25;
   background: linear-gradient(rgba(236, 228, 213, .32), rgba(236, 228, 213, .32)), url("assets/papel.avif") center / cover;
 }
 a { color: inherit; text-decoration: none; }

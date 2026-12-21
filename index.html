@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blanca &amp; Béla · 23 · 10 · 2027</title>
+  <meta name="description" content="Boda de Blanca Palazuelo y Béla von Ullmann · Palacio de Galiana, Toledo · 23 de octubre de 2027">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav__mark" href="#inicio">B <span>&amp;</span> B</a>
+    <nav class="nav__links">
+      <a href="#boda">La boda</a>
+      <a href="#fin-de-semana">El fin de semana</a>
+      <a href="#toledo">Toledo</a>
+      <a href="#confirmar">Confirmar</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="frame">
+        <p class="eyebrow">Save the Date</p>
+        <h1 class="hero__names">Blanca <span class="amp">&amp;</span> Béla</h1>
+        <p class="hero__date">23 · 10 · 2027</p>
+        <p class="hero__place">Palacio de Galiana · Toledo</p>
+
+        <div class="countdown" aria-label="Cuenta atrás">
+          <div><span id="cd-days">–</span><small>días</small></div>
+          <div><span id="cd-hours">–</span><small>horas</small></div>
+          <div><span id="cd-mins">–</span><small>minutos</small></div>
+        </div>
+      </div>
+      <div class="towers hero__palace" aria-hidden="true"></div>
+    </section>
+
+    <!-- LA BODA -->
+    <section class="section" id="boda">
+      <p class="eyebrow">Sábado 23 de octubre</p>
+      <h2>La boda</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="card__time">17:00</p>
+          <h3>Ceremonia</h3>
+          <p>Iglesia · Toledo</p>
+          <p class="note">Dirección por confirmar</p>
+        </article>
+        <article class="card">
+          <p class="card__time">Después</p>
+          <h3>Celebración</h3>
+          <p>Palacio de Galiana</p>
+          <p class="note">Cóctel, cena y fiesta</p>
+        </article>
+        <article class="card">
+          <p class="card__time">04:00</p>
+          <h3>Autobuses</h3>
+          <p>Vuelta a Toledo</p>
+          <p class="note">Horarios y paradas, pronto</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FIN DE SEMANA -->
+    <section class="section" id="fin-de-semana">
+      <p class="eyebrow">Jueves a domingo</p>
+      <h2>El fin de semana</h2>
+      <ol class="timeline">
+        <li>
+          <p class="timeline__day">Jueves 21</p>
+          <h3>Bienvenida</h3>
+          <p>Cóctel en el Cigarral de los Menores y cena en La Ermita.</p>
+        </li>
+        <li>
+          <p class="timeline__day">Viernes 22</p>
+          <h3>Toledo y preboda</h3>
+          <p>Por la mañana, un paseo por Toledo para quien venga de fuera. Por la noche, preboda en el Cigarral El Carmen.</p>
+        </li>
+        <li>
+          <p class="timeline__day">Sábado 23</p>
+          <h3>La boda</h3>
+          <p>Ceremonia a las 17:00 y celebración en el Palacio de Galiana.</p>
+        </li>
+        <li>
+          <p class="timeline__day">Domingo 24</p>
+          <h3>Despedida</h3>
+          <p>Comida en El Cardenal.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- TOLEDO -->
+    <section class="section section--tint" id="toledo">
+      <p class="eyebrow">Cómo llegar y dónde dormir</p>
+      <h2>Toledo</h2>
+      <div class="cards cards--two">
+        <article class="card">
+          <h3>Cómo llegar</h3>
+          <p>Toledo está a 33 minutos de Madrid en AVE desde Atocha, o a una hora en coche.</p>
+        </article>
+        <article class="card">
+          <h3>Dónde dormir</h3>
+          <p>Muy pronto os pondremos aquí los hoteles recomendados.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONFIRMAR -->
+    <section class="section" id="confirmar">
+      <p class="eyebrow">RSVP</p>
+      <h2>Confirmar asistencia</h2>
+      <p class="lead">Muy pronto podréis confirmar aquí.</p>
+    </section>
+  </main>
+
+  <div class="towers towers--footer" aria-hidden="true"></div>
+  <footer class="footer">
+    <p class="footer__names">Blanca Palazuelo &amp; Béla von Ullmann</p>
+    <p>23 · 10 · 2027 · Toledo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿/* Editorial y cÃ¡lido: marfil, verde musgo, Baskerville, mono discreta */
+/* Editorial y cálido: marfil, verde musgo, Baskerville, mono discreta */
 :root {
   --ivory: #f0ece3;
   --ink: #23271d;        /* negro verdoso */
@@ -48,7 +48,7 @@ figure { margin: 0; }
 .bar__mark { font-family: var(--display); font-size: 16px; letter-spacing: .08em; }
 .bar__menu { color: var(--ink); }
 
-/* ---------- MenÃº ---------- */
+/* ---------- Menú ---------- */
 .menu {
   position: fixed; inset: 0; z-index: 30; background: var(--ivory);
   display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -125,7 +125,7 @@ figure { margin: 0; }
 .footer__word em { color: var(--moss); }
 .footer__row { display: flex; justify-content: space-between; }
 
-/* ---------- MÃ³vil ---------- */
+/* ---------- Móvil ---------- */
 @media (max-width: 760px) {
   .hero { padding-top: 110px; }
   .triptych { grid-template-columns: 1fr 1fr; }

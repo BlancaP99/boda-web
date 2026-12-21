@@ -7,183 +7,103 @@
   <meta name="description" content="Boda de Blanca Palazuelo y Béla von Ullmann · Palacio de Galiana, Toledo · 23 de octubre de 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Adornos reutilizables: estrella de ocho puntas (lacería) y arco lobulado -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="estrella" viewBox="-50 -50 100 100">
-        <rect x="-30" y="-30" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.2"/>
-        <rect x="-30" y="-30" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(45)"/>
-        <circle r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
-      </symbol>
-      <clipPath id="arco" clipPathUnits="objectBoundingBox">
-        <!-- arco polilobulado de nueve lóbulos -->
-        <path d="M0,1 L0,0.5 A0.085,0.085 0 0 1 0.0302,0.3495 A0.085,0.085 0 0 1 0.117,0.2172 A0.085,0.085 0 0 1 0.25,0.119 A0.085,0.085 0 0 1 0.4132,0.0667 A0.085,0.085 0 0 1 0.5868,0.0667 A0.085,0.085 0 0 1 0.75,0.119 A0.085,0.085 0 0 1 0.883,0.2172 A0.085,0.085 0 0 1 0.9698,0.3495 A0.085,0.085 0 0 1 1,0.5 L1,1 Z"/>
-      </clipPath>
-    </defs>
-  </svg>
-
-  <header class="bar">
-    <a class="bar__mark" href="#inicio">B &amp; B</a>
-    <button class="bar__menu mono" id="menu-open" aria-expanded="false" aria-controls="menu">[ Menú ]</button>
-  </header>
+  <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu">Menú</button>
 
   <nav class="menu" id="menu" aria-hidden="true">
-    <button class="menu__close mono" id="menu-close">[ Cerrar ]</button>
+    <button class="menu__close" id="menu-close">Cerrar</button>
     <ol>
-      <li><a href="#historia"><span class="mono">I</span>Galiana</a></li>
-      <li><a href="#boda"><span class="mono">II</span>La boda</a></li>
-      <li><a href="#programa"><span class="mono">III</span>El fin de semana</a></li>
-      <li><a href="#toledo"><span class="mono">IV</span>Toledo</a></li>
-      <li><a href="#confirmar"><span class="mono">V</span>Confirmar</a></li>
+      <li><a href="#galiana">Galiana</a></li>
+      <li><a href="#boda">La boda</a></li>
+      <li><a href="#fin-de-semana">El fin de semana</a></li>
+      <li><a href="#toledo">Toledo</a></li>
+      <li><a href="#confirmar">Confirmar</a></li>
     </ol>
-    <p class="menu__foot mono">XXIII · X · MMXXVII — Palacio de Galiana, Toledo</p>
   </nav>
 
   <main>
-    <!-- INICIO -->
+    <!-- Portada -->
     <section class="hero" id="inicio">
-      <svg class="star" aria-hidden="true"><use href="#estrella"/></svg>
-      <h1 class="hero__title">Blanca <em>&amp;</em> Béla</h1>
-      <p class="hero__sub"><em>Palacio de Galiana, Toledo</em> — 23 de octubre de 2027</p>
-
-      <div class="triptych">
-        <figure>
+      <div class="hero__paper">
+        <h1 class="name">Blanca &amp; Béla</h1>
+        <figure class="framed">
           <img src="assets/fotos/musgo-flores.jpg" alt="">
+          <figcaption>Palacio de Galiana, Toledo<br>23 de octubre de 2027</figcaption>
         </figure>
-        <figure class="triptych__main">
-          <img src="assets/fotos/toledo-arco.jpg" alt="Puente de San Martín, Toledo">
-        </figure>
-        <figure>
-          <img src="assets/fotos/musgo.jpg" alt="">
-        </figure>
+      </div>
+      <figure class="hero__photo">
+        <img src="assets/fotos/toledo-arco.jpg" alt="Toledo desde el puente de San Martín">
+      </figure>
+    </section>
+
+    <!-- Nos casamos -->
+    <section class="text-block">
+      <h2 class="title">Nos casamos</h2>
+      <p class="prose">Queremos compartir con vosotros un fin de semana en Toledo, una ciudad que guarda siglos de historia en cada calle. Unos días para celebrar, pasear despacio y estar juntos. Aquí iremos dejando todo lo que necesitáis saber.</p>
+    </section>
+
+    <!-- Galiana -->
+    <section class="galiana" id="galiana">
+      <div class="strips" aria-hidden="true">
+        <div class="strip strip--inset" style="--y: 8%"></div>
+        <div class="strip strip--wide"  style="--y: 52%"></div>
+        <div class="strip strip--inset" style="--y: 92%"></div>
+      </div>
+      <div class="text-block text-block--tight">
+        <h2 class="title">Galiana</h2>
+        <p class="prose">A orillas del Tajo, donde según la tradición el rey Al-Mamún tuvo en el siglo XI su almunia de huertas y jardines, se levanta el Palacio de Galiana. Su arquitectura mudéjar, de ladrillo, yeserías y arcos lobulados, une la tradición islámica y la cristiana de Toledo.</p>
+        <p class="prose">Su nombre viene de una leyenda medieval, la de la princesa Galiana. Estuvo en ruinas hasta que, en 1959, Carmen Marañón y Alejandro Fernández de Araoz lo devolvieron a la vida, y con ellos nació el jardín de cipreses y hiedra en el que celebraremos.</p>
       </div>
     </section>
 
-    <!-- INTRO -->
-    <section class="intro">
-      <p class="mono">Save the date</p>
-      <h2 class="display">Nos casamos</h2>
-      <p class="body">Queremos compartir con vosotros un fin de semana en Toledo: unos días para celebrar, pasear por la ciudad y estar juntos. Aquí iremos dejando todo lo que necesitáis saber.</p>
-      <p class="countdown mono"><span id="cd-days">–</span> días</p>
-    </section>
-
-    <!-- TIRAS -->
-    <section class="strips" aria-hidden="true">
-      <div class="strip strip--inset strip--1"></div>
-      <div class="strip strip--full strip--2"></div>
-      <div class="strip strip--inset strip--3"></div>
-    </section>
-
-    <!-- HISTORIA DE GALIANA -->
-    <section class="history" id="historia">
-      <div class="history__head">
-        <p class="mono">I — La historia</p>
-        <h2 class="display">Galiana</h2>
-        <p class="lede"><em>Un palacio junto al Tajo con casi mil años de historia, donde se cruzan las tres culturas de Toledo.</em></p>
-      </div>
-
-      <div class="history__grid">
-        <figure class="arch">
-          <img src="assets/fotos/galiana-cipreses.jpg" alt="Jardines del Palacio de Galiana">
-          <figcaption class="mono">Jardines de Galiana</figcaption>
-        </figure>
-
-        <ol class="chronicle">
-          <li>
-            <p class="chronicle__when mono">Siglo XI</p>
-            <h3>La almunia del rey</h3>
-            <p class="capital">Cuenta la tradición que aquí, en la vega del Tajo, Al-Mamún, rey de la taifa de Toledo, levantó una almunia: una finca de recreo con huertas, norias y jardines. En aquella Huerta del Rey trabajaron sabios como el botánico Ibn Wafid, y se dice que Azarquiel construyó junto al río sus famosos relojes de agua.</p>
-          </li>
-          <li>
-            <p class="chronicle__when mono">Edad Media</p>
-            <h3>El palacio mudéjar</h3>
-            <p>Tras la conquista cristiana de Toledo, la finca pasó a la Corona y el palacio tomó la forma que hoy conocemos: ladrillo, yeserías y arcos lobulados, el arte mudéjar en el que se dan la mano la tradición islámica y la cristiana.</p>
-          </li>
-          <li>
-            <p class="chronicle__when mono">La leyenda</p>
-            <h3>La princesa Galiana</h3>
-            <p>Su nombre viene de una leyenda medieval: la de Galiana, hija del rey moro de Toledo, de cuya belleza se enamoró un joven príncipe venido del norte. Los palacios de la leyenda desaparecieron, y desde el siglo XVI el nombre quedó para este.</p>
-          </li>
-          <li>
-            <p class="chronicle__when mono">1931 · 1959</p>
-            <h3>De la ruina al jardín</h3>
-            <p>Declarado Monumento Nacional en 1931, el palacio estaba en ruinas cuando Carmen Marañón y Alejandro Fernández de Araoz lo compraron. Desde 1959, los arquitectos Fernando Chueca Goitia y Manuel Gómez Moreno lo devolvieron a la vida, y nació el jardín de cipreses y hiedra que veréis.</p>
-          </li>
-        </ol>
+    <!-- La boda -->
+    <section class="boda" id="boda">
+      <figure class="wide-photo"><img src="assets/fotos/jardin-mesas.jpg" alt=""></figure>
+      <div class="text-block text-block--tight">
+        <h2 class="title">La boda</h2>
+        <p class="date"><em>Sábado, 23 de octubre de 2027</em></p>
+        <p class="prose">La ceremonia será a las cinco de la tarde en Toledo. Después, cóctel, cena y fiesta en el Palacio de Galiana. Habrá autobuses de vuelta a la ciudad hasta las cuatro de la madrugada.</p>
       </div>
     </section>
 
-    <div class="divider" aria-hidden="true"><svg class="star"><use href="#estrella"/></svg></div>
-
-    <!-- LA BODA -->
-    <section class="section" id="boda">
-      <p class="mono">II — La boda</p>
-      <h2 class="display">Sábado, 23 de octubre</h2>
-      <ol class="moments">
-        <li>
-          <p class="mono">17:00</p>
-          <h3>Ceremonia</h3>
-          <p class="italic">Iglesia, Toledo<br>dirección por confirmar</p>
-        </li>
-        <li>
-          <p class="mono">Después</p>
-          <h3>Celebración</h3>
-          <p class="italic">Palacio de Galiana<br>cóctel, cena y fiesta</p>
-        </li>
-        <li>
-          <p class="mono">04:00</p>
-          <h3>Autobuses</h3>
-          <p class="italic">Vuelta a Toledo<br>horarios y paradas, muy pronto</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- PROGRAMA -->
-    <section class="split" id="programa">
-      <figure class="split__img"><img src="assets/fotos/jardin-mesas.jpg" alt=""></figure>
-      <div class="split__text">
-        <p class="mono">III — El fin de semana</p>
-        <h2 class="display">Jueves a domingo</h2>
-        <dl class="days">
-          <div><dt class="mono">Jueves 21</dt><dd><strong>Bienvenida</strong><em>Cóctel en el Cigarral de los Menores y cena en La Ermita</em></dd></div>
-          <div><dt class="mono">Viernes 22</dt><dd><strong>Toledo y preboda</strong><em>Un paseo por la ciudad por la mañana y preboda en el Cigarral El Carmen</em></dd></div>
-          <div><dt class="mono">Sábado 23</dt><dd><strong>La boda</strong><em>Ceremonia a las 17:00 y celebración en Galiana</em></dd></div>
-          <div><dt class="mono">Domingo 24</dt><dd><strong>Despedida</strong><em>Comida en El Cardenal</em></dd></div>
-        </dl>
+    <!-- El fin de semana -->
+    <section class="split" id="fin-de-semana">
+      <figure class="split__photo"><img src="assets/fotos/musgo.jpg" alt=""></figure>
+      <div class="split__paper">
+        <div class="text-block text-block--tight">
+          <h2 class="title">El fin de semana</h2>
+          <p class="day"><em>Jueves</em><br>Cóctel en el Cigarral de los Menores y cena en La Ermita.</p>
+          <p class="day"><em>Viernes</em><br>Un paseo por Toledo por la mañana y preboda en el Cigarral El Carmen.</p>
+          <p class="day"><em>Sábado</em><br>La boda.</p>
+          <p class="day"><em>Domingo</em><br>Comida de despedida en El Cardenal.</p>
+        </div>
       </div>
     </section>
 
-    <!-- TOLEDO -->
-    <section class="section" id="toledo">
-      <p class="mono">IV — Toledo</p>
-      <h2 class="display">La ciudad de las tres culturas</h2>
-      <p class="body">Cristianos, musulmanes y judíos convivieron durante siglos en estas calles, y Toledo guarda sus huellas en cada rincón: sinagogas, mezquitas, iglesias mudéjares y la catedral. Es Patrimonio de la Humanidad desde 1987.</p>
-      <p class="body">Está a treinta y tres minutos de Madrid en AVE desde Atocha, o a una hora en coche. <em>Muy pronto os pondremos aquí los hoteles que os recomendamos.</em></p>
-      <p class="unesco mono">Ciudad histórica de Toledo · Patrimonio Mundial UNESCO · MCMLXXXVII</p>
+    <!-- Toledo -->
+    <section class="text-block toledo" id="toledo">
+      <figure class="framed framed--small">
+        <img src="assets/fotos/sombra.jpg" alt="">
+      </figure>
+      <h2 class="title">Toledo</h2>
+      <p class="prose">Cristianos, musulmanes y judíos convivieron durante siglos en sus calles, y la ciudad guarda sus huellas en sinagogas, mezquitas, iglesias mudéjares y en su catedral. Es Patrimonio de la Humanidad desde 1987.</p>
+      <p class="prose">Está a treinta y tres minutos de Madrid en tren desde Atocha, o a una hora en coche. Muy pronto os recomendaremos aquí dónde dormir.</p>
     </section>
 
-    <div class="divider" aria-hidden="true"><svg class="star"><use href="#estrella"/></svg></div>
-
-    <!-- CONFIRMAR -->
-    <section class="section" id="confirmar">
-      <p class="mono">V — RSVP</p>
-      <h2 class="display">Confirmar asistencia</h2>
-      <p class="body"><em>Muy pronto podréis confirmar aquí.</em></p>
+    <!-- Confirmar -->
+    <section class="text-block" id="confirmar">
+      <h2 class="title">Confirmar asistencia</h2>
+      <p class="date"><em>Muy pronto podréis confirmar aquí.</em></p>
     </section>
   </main>
 
   <footer class="footer">
-    <p class="footer__word">Blanca <em>&amp;</em> Béla</p>
-    <div class="footer__row mono">
-      <span>XXIII · X · MMXXVII</span>
-      <span>Palacio de Galiana</span>
-      <span>Toledo</span>
-    </div>
+    <p class="name">Blanca &amp; Béla</p>
+    <p class="date"><em>Toledo, 23 de octubre de 2027</em></p>
   </footer>
 
   <script src="script.js"></script>

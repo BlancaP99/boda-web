@@ -1,178 +1,108 @@
-/* Toledo antiguo: papel, Baskerville en mayúsculas, musgo y ladrillo mudéjar */
+/* Minimal y fotográfico: papel de acuarela, Baskerville, texto justificado y centrado */
 :root {
-  --paper: #efe9dc;
-  --ink: #26261d;
-  --moss: #4c5636;
-  --brick: #9a5a3b;      /* ladrillo mudéjar */
-  --soft: #6d6a5d;
-  --hair: rgba(38, 38, 29, .22);
-  --display: "Libre Baskerville", "Baskerville", "Baskerville Old Face", Georgia, serif;
-  --serif: "Libre Baskerville", "Baskerville", Georgia, serif;
-  --mono: "DM Mono", ui-monospace, monospace;
-  --pad: clamp(18px, 3vw, 40px);
-  /* textura de papel: grano fino + manchas suaves */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .16 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --ink: #2a2924;
+  --soft: #6b685f;
+  --serif: "Libre Baskerville", "Baskerville", "Baskerville Old Face", Georgia, serif;
+  --pad: clamp(20px, 4vw, 56px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  background-color: var(--paper);
-  background-image: var(--grain), var(--mottle);
+  background: #f2eee6;
   color: var(--ink);
-  font-family: var(--serif); font-size: 15.5px; line-height: 1.8;
+  font-family: var(--serif); font-size: 14px; line-height: 2;
   -webkit-font-smoothing: antialiased;
+}
+/* papel de acuarela fijo detrás de todo, con un velo cálido muy suave */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(236, 228, 213, .32), rgba(236, 228, 213, .32)), url("assets/papel.avif") center / cover;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 figure { margin: 0; }
+em { font-style: italic; }
 
-.mono {
-  font-family: var(--mono); font-weight: 300; font-size: 10.5px;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--moss);
+/* Títulos pequeños, en mayúsculas y espaciados */
+.title, .name, .menu a, .menu-btn, .menu__close {
+  font-weight: 400; text-transform: uppercase; letter-spacing: .24em;
 }
-.italic, em { font-style: italic; }
+.title { font-size: 13px; margin-bottom: 34px; }
+.name  { font-size: 15px; }
 
-/* Títulos: pequeños, en mayúsculas y espaciados */
-.display, .hero__title, .footer__word, .moments h3, .days strong, .chronicle h3, .menu a {
-  font-family: var(--display); font-weight: 400; text-transform: uppercase;
-}
-.display {
-  font-size: clamp(20px, 2.1vw, 28px); line-height: 1.35; letter-spacing: .16em;
-  margin: 18px 0 26px;
-}
-.body { max-width: 540px; margin: 0 auto 14px; color: #3e3d33; }
-
-/* Adornos */
-.star { display: block; width: 26px; height: 26px; color: var(--brick); margin: 0 auto; }
-.divider { padding: 10px 0; }
-
-/* ---------- Cabecera ---------- */
-.bar {
-  position: fixed; inset: 0 0 auto 0; z-index: 20;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 18px var(--pad);
-  background-color: var(--paper); background-image: var(--grain);
-}
-.bar__mark { font-family: var(--display); font-size: 13px; letter-spacing: .22em; }
-.bar__menu { color: var(--ink); }
+/* Texto justificado en una columna estrecha y centrada */
+.text-block { max-width: 430px; margin: 0 auto; padding: 170px var(--pad); text-align: center; }
+.text-block--tight { padding-top: 90px; padding-bottom: 150px; }
+.prose { text-align: justify; text-align-last: center; hyphens: auto; margin-bottom: 18px; }
+.date { color: var(--soft); margin: -18px 0 28px; }
 
 /* ---------- Menú ---------- */
+.menu-btn {
+  position: fixed; top: 26px; right: var(--pad); z-index: 20;
+  font-size: 11px; color: #fff; mix-blend-mode: difference;
+}
 .menu {
   position: fixed; inset: 0; z-index: 30;
-  background-color: var(--paper); background-image: var(--grain), var(--mottle);
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  opacity: 0; pointer-events: none; transition: opacity .45s ease;
+  background: linear-gradient(rgba(236, 228, 213, .32), rgba(236, 228, 213, .32)), url("assets/papel.avif") center / cover, #f2eee6;
+  display: flex; justify-content: center; align-items: center;
+  opacity: 0; pointer-events: none; transition: opacity .5s ease;
 }
 .menu.is-open { opacity: 1; pointer-events: auto; }
-.menu__close { position: absolute; top: 18px; right: var(--pad); color: var(--ink); }
+.menu__close { position: absolute; top: 26px; right: var(--pad); font-size: 11px; }
 .menu ol { list-style: none; text-align: center; }
-.menu li { margin: 16px 0; }
-.menu a { font-size: clamp(20px, 2.6vw, 30px); letter-spacing: .18em; line-height: 1.3; }
-.menu a:hover { color: var(--brick); }
-.menu a .mono { display: block; margin-bottom: 4px; color: var(--brick); }
-.menu__foot { position: absolute; bottom: 24px; }
+.menu li { margin: 22px 0; }
+.menu a { font-size: 14px; }
+.menu a:hover { font-style: italic; }
 
-/* ---------- Portada ---------- */
-.hero { padding: 130px var(--pad) 40px; text-align: center; }
-.hero .star { margin-bottom: 30px; }
-.hero__title { font-size: clamp(26px, 3.6vw, 52px); line-height: 1.15; letter-spacing: .2em; }
-.hero__title em { color: var(--moss); text-transform: none; }
-.hero__sub { margin-top: 18px; font-size: 14px; color: var(--soft); }
+/* ---------- Portada (The Bear) ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; min-height: 620px; }
+.hero__paper { position: relative; display: flex; align-items: center; justify-content: center; }
+.hero__paper .name { position: absolute; top: 24px; left: var(--pad); }
+.framed { width: clamp(170px, 17vw, 250px); text-align: center; }
+.framed img { aspect-ratio: 4 / 5; }
+.framed figcaption { margin-top: 18px; font-style: italic; font-size: 12px; line-height: 1.7; color: var(--soft); }
+.hero__photo { height: 100%; overflow: hidden; }
 
-.triptych {
-  display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: clamp(10px, 1.6vw, 24px);
-  align-items: end; max-width: 1180px; margin: clamp(50px, 7vw, 96px) auto 0;
+/* ---------- Galiana (Eyes) ---------- */
+.galiana { padding-top: 60px; }
+.strips { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
+.strip {
+  width: 100%;
+  background: url("assets/fotos/galiana-cipreses.jpg") 50% var(--y) / 100% auto no-repeat;
 }
-.triptych img { aspect-ratio: 3 / 4; }
-.triptych__main img { aspect-ratio: 4 / 5; }
+.strip--inset { width: 64%; height: clamp(70px, 8vw, 110px); }
+.strip--wide  { height: clamp(140px, 19vw, 260px); }
 
-/* ---------- Intro ---------- */
-.intro { text-align: center; padding: 140px var(--pad) 120px; }
-.countdown { margin-top: 40px; }
+/* ---------- La boda (Modules) ---------- */
+.wide-photo { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
+.wide-photo img { aspect-ratio: 16 / 9; object-position: 50% 62%; }
 
-/* ---------- Tiras ---------- */
-.strips { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.strip { background: url("assets/fotos/sombra.jpg") no-repeat; background-size: cover; }
-.strip--inset { width: min(640px, 64vw); height: clamp(70px, 9vw, 120px); }
-.strip--full  { width: 100%; height: clamp(120px, 17vw, 230px); }
-.strip--1 { background-position: 50% 22%; }
-.strip--2 { background-position: 50% 50%; }
-.strip--3 { background-position: 50% 78%; }
+/* ---------- Fin de semana (The Bear, al revés) ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.split__photo { overflow: hidden; }
+.split__paper { display: flex; align-items: center; justify-content: center; }
+.day { margin-bottom: 26px; }
+.day em { color: var(--soft); }
 
-/* ---------- Historia de Galiana ---------- */
-.history { padding: 150px var(--pad) 120px; }
-.history__head { text-align: center; margin-bottom: 80px; }
-.lede { max-width: 520px; margin: 0 auto; font-size: 18px; line-height: 1.6; color: #3e3d33; }
-
-.history__grid {
-  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(40px, 7vw, 110px);
-  max-width: 1120px; margin: 0 auto; align-items: start;
-}
-.arch { position: sticky; top: 100px; }
-.arch img { aspect-ratio: 3 / 4.2; clip-path: url(#arco); }
-.arch figcaption { text-align: center; margin-top: 14px; }
-
-.chronicle { list-style: none; }
-.chronicle li { padding: 0 0 46px; margin-bottom: 46px; border-bottom: 1px solid var(--hair); }
-.chronicle li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-.chronicle__when { color: var(--brick); }
-.chronicle h3 { font-size: 15px; letter-spacing: .16em; margin: 8px 0 14px; }
-.chronicle p:not(.mono) { color: #3e3d33; }
-/* capitular, como en los códices */
-.capital::first-letter {
-  float: left; font-family: var(--display); font-size: 58px; line-height: .9;
-  padding: 6px 10px 0 0; color: var(--brick);
-}
-
-/* ---------- Secciones centradas ---------- */
-.section { text-align: center; padding: 130px var(--pad); }
-.moments {
-  list-style: none; display: grid; grid-template-columns: repeat(3, 1fr);
-  max-width: 980px; margin: 30px auto 0;
-}
-.moments li { padding: 10px 28px; }
-.moments li + li { border-left: 1px solid var(--hair); }
-.moments h3 { font-size: 15px; letter-spacing: .16em; margin: 12px 0 8px; }
-.moments .italic { font-size: 14px; color: var(--soft); line-height: 1.6; }
-.unesco { margin-top: 40px; color: var(--brick); }
-
-/* ---------- Secciones partidas ---------- */
-.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 92vh; }
-.split__img { overflow: hidden; }
-.split__text { display: flex; flex-direction: column; justify-content: center; padding: 100px clamp(28px, 6vw, 96px); }
-.days > div {
-  display: grid; grid-template-columns: 120px 1fr; gap: 20px;
-  padding: 18px 0; border-top: 1px solid var(--hair);
-}
-.days dt { padding-top: 4px; }
-.days strong { display: block; font-size: 13.5px; letter-spacing: .16em; line-height: 1.5; margin-bottom: 4px; }
-.days em { font-size: 14px; color: var(--soft); line-height: 1.55; }
+/* ---------- Toledo ---------- */
+.toledo .framed { margin: 0 auto 60px; }
+.framed--small { width: clamp(140px, 13vw, 190px); }
 
 /* ---------- Pie ---------- */
-.footer { padding: 80px var(--pad) 28px; border-top: 1px solid var(--hair); text-align: center; }
-.footer__word { font-size: clamp(24px, 3.4vw, 46px); letter-spacing: .2em; margin-bottom: 60px; }
-.footer__word em { color: var(--moss); text-transform: none; }
-.footer__row { display: flex; justify-content: space-between; }
+.footer { text-align: center; padding: 40px var(--pad) 90px; }
+.footer .date { margin: 14px 0 0; }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 760px) {
-  .hero { padding-top: 110px; }
-  .hero__title { letter-spacing: .14em; }
-  .triptych { grid-template-columns: 1fr 1fr; }
-  .triptych__main { grid-column: 1 / -1; grid-row: 1; }
-  .intro, .section, .history { padding: 96px var(--pad); }
-  .history__head { margin-bottom: 48px; }
-  .history__grid { grid-template-columns: 1fr; }
-  .arch { position: static; max-width: 340px; margin: 0 auto; }
-  .moments { grid-template-columns: 1fr; }
-  .moments li { padding: 22px 0; }
-  .moments li + li { border-left: 0; border-top: 1px solid var(--hair); }
-  .split { grid-template-columns: 1fr; min-height: 0; }
-  .split__img { height: 70vh; }
-  .split__text { padding: 72px var(--pad); }
-  .days > div { grid-template-columns: 1fr; gap: 4px; }
-  .footer__row { flex-direction: column; gap: 6px; }
+  .hero { grid-template-columns: 1fr; height: auto; }
+  .hero__paper { min-height: 88vh; }
+  .hero__photo { height: 80vh; }
+  .text-block { padding: 110px 28px; }
+  .text-block--tight { padding-top: 64px; padding-bottom: 110px; }
+  .strip--inset { width: 72%; }
+  .wide-photo img { aspect-ratio: 4 / 5; }
+  .split { grid-template-columns: 1fr; }
+  .split__photo { height: 75vh; }
 }

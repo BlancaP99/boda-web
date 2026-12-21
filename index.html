@@ -7,18 +7,16 @@
   <meta name="description" content="Boda de Blanca Palazuelo y Béla von Ullmann · Palacio de Galiana, Toledo · 23 de octubre de 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Cabecera fija -->
   <header class="bar">
     <a class="bar__mark" href="#inicio">B &amp; B</a>
     <button class="bar__menu mono" id="menu-open" aria-expanded="false" aria-controls="menu">[ Menú ]</button>
   </header>
 
-  <!-- Menú a pantalla completa -->
   <nav class="menu" id="menu" aria-hidden="true">
     <button class="menu__close mono" id="menu-close">[ Cerrar ]</button>
     <ol>
@@ -31,19 +29,25 @@
   </nav>
 
   <main>
-    <!-- INICIO: portada partida -->
+    <!-- INICIO -->
     <section class="hero" id="inicio">
-      <div class="hero__left">
-        <figure class="framed">
-          <div class="framed__img palace-square" role="img" aria-label="Torres del Palacio de Galiana"></div>
-          <figcaption>Blanca y Béla se casan<br>en Toledo, el 23 de octubre de 2027</figcaption>
+      <h1 class="hero__title">Blanca <em>&amp;</em> Béla</h1>
+      <p class="hero__sub"><em>Palacio de Galiana, Toledo</em> — 23 de octubre de 2027</p>
+
+      <div class="triptych">
+        <figure>
+          <img src="assets/ref/musgo-flores.jpg" alt="">
+          <figcaption class="mono">I</figcaption>
+        </figure>
+        <figure class="triptych__main">
+          <img src="assets/ref/galiana-cipreses.jpg" alt="Jardines del Palacio de Galiana">
+          <figcaption class="mono">Galiana</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/ref/musgo.jpg" alt="">
+          <figcaption class="mono">III</figcaption>
         </figure>
       </div>
-      <div class="hero__right photo photo--fog">
-        <span class="photo__label mono">Foto 01</span>
-      </div>
-      <h1 class="hero__title hero__title--ink">Blanca <em>&amp;</em> Béla</h1>
-      <p class="hero__title hero__title--light" aria-hidden="true">Blanca <em>&amp;</em> Béla</p>
     </section>
 
     <!-- INTRO -->
@@ -54,13 +58,12 @@
       <p class="countdown mono"><span id="cd-days">–</span> días</p>
     </section>
 
-    <!-- TIRAS DE IMAGEN -->
+    <!-- TIRAS -->
     <section class="strips" aria-hidden="true">
       <div class="strip strip--inset strip--1"></div>
       <div class="strip strip--full strip--2"></div>
       <div class="strip strip--inset strip--3"></div>
     </section>
-    <p class="strips__caption"><em>Palacio de Galiana</em></p>
 
     <!-- LA BODA -->
     <section class="section" id="boda">
@@ -85,11 +88,9 @@
       </ol>
     </section>
 
-    <!-- PROGRAMA: portada partida inversa -->
+    <!-- PROGRAMA -->
     <section class="split" id="programa">
-      <div class="split__img photo photo--soft">
-        <span class="photo__label mono">Foto 02</span>
-      </div>
+      <figure class="split__img"><img src="assets/ref/jardin-mesas.jpg" alt=""></figure>
       <div class="split__text">
         <p class="mono">02 — El fin de semana</p>
         <h2 class="display display--sm">Jueves a domingo</h2>
@@ -103,14 +104,18 @@
     </section>
 
     <!-- TOLEDO -->
-    <section class="section" id="toledo">
-      <p class="mono">03 — Toledo</p>
-      <h2 class="display">Cómo llegar</h2>
-      <p class="body">Toledo está a treinta y tres minutos de Madrid en AVE desde Atocha, o a una hora en coche. Muy pronto os pondremos aquí los hoteles que os recomendamos.</p>
+    <section class="split split--reverse" id="toledo">
+      <div class="split__text">
+        <p class="mono">03 — Toledo</p>
+        <h2 class="display display--sm">Cómo llegar</h2>
+        <p class="body body--left">Toledo está a treinta y tres minutos de Madrid en AVE desde Atocha, o a una hora en coche.</p>
+        <p class="body body--left"><em>Muy pronto os pondremos aquí los hoteles que os recomendamos.</em></p>
+      </div>
+      <figure class="split__img"><img src="assets/ref/toledo-arco.jpg" alt="Puente de San Martín, Toledo"></figure>
     </section>
 
     <!-- CONFIRMAR -->
-    <section class="section section--rsvp" id="confirmar">
+    <section class="section" id="confirmar">
       <p class="mono">04 — RSVP</p>
       <h2 class="display">Confirmar asistencia</h2>
       <p class="body"><em>Muy pronto podréis confirmar aquí.</em></p>

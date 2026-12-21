@@ -1,3 +1,6 @@
 ﻿node_modules/
 .DS_Store
 Thumbs.db
+
+# Fotos de referencia de terceros: solo en local, no se publican
+assets/ref/

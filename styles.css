@@ -14,8 +14,8 @@ body {
   font-family: var(--serif); font-size: 14px; line-height: 2;
   -webkit-font-smoothing: antialiased;
 }
-/* papel de acuarela fijo detrás de todo, con un velo cálido muy suave */
-body::before {
+/* papel de acuarela, con un velo cálido muy suave: el mismo en la web y en el menú */
+body::before, .menu::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .25;
   background: linear-gradient(rgba(236, 228, 213, .32), rgba(236, 228, 213, .32)), url("assets/papel.avif") center / cover;
 }
@@ -45,16 +45,16 @@ em { font-style: italic; }
 }
 .menu {
   position: fixed; inset: 0; z-index: 30;
-  background: linear-gradient(rgba(236, 228, 213, .32), rgba(236, 228, 213, .32)), url("assets/papel.avif") center / cover, #f2eee6;
+  background: #f2eee6;
   display: flex; justify-content: center; align-items: center;
-  opacity: 0; pointer-events: none; transition: opacity .5s ease;
+  opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s;
 }
-.menu.is-open { opacity: 1; pointer-events: auto; }
+.menu.is-open { opacity: 1; visibility: visible; }
 .menu__close { position: absolute; top: 26px; right: var(--pad); font-size: 11px; }
 .menu ol { list-style: none; text-align: center; }
 .menu li { margin: 22px 0; }
 .menu a { font-size: 14px; }
-.menu a:hover { font-style: italic; }
+.menu a:hover, .menu a:focus-visible { font-weight: 700; }
 
 /* ---------- Portada (The Bear) ---------- */
 .hero { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; min-height: 620px; }
@@ -83,12 +83,52 @@ em { font-style: italic; }
 .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
 .split__photo { overflow: hidden; }
 .split__paper { display: flex; align-items: center; justify-content: center; }
-.day { margin-bottom: 26px; }
-.day em { color: var(--soft); }
+.day { margin-bottom: 30px; }
+.day h3 { font-weight: 400; font-size: 14px; color: var(--soft); margin-bottom: 4px; }
+/* hora a un lado y plan al otro, sobre un eje */
+.day dl > div { display: grid; grid-template-columns: 3.4em 1fr; gap: 18px; text-align: left; }
+.day dt { text-align: right; font-variant-numeric: tabular-nums; }
+.split__paper > .text-block { min-width: 0; }
+.day dl { width: 345px; max-width: 100%; margin: 0 auto; }
+.note { font-size: 12px; color: var(--soft); }
 
 /* ---------- Toledo ---------- */
 .toledo .framed { margin: 0 auto 60px; }
 .framed--small { width: clamp(140px, 13vw, 190px); }
+
+/* ---------- Confirmar ---------- */
+.rsvp fieldset { border: 0; min-width: 0; }
+.rsvp [hidden] { display: none; }
+.field { display: block; margin-bottom: 34px; }
+.field span, .choice legend { display: block; width: 100%; text-align: center; color: var(--soft); font-style: italic; }
+.field input, .field textarea {
+  display: block; width: 100%; padding: 6px 0; text-align: center;
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: none; border: 0; border-bottom: 1px solid rgba(42, 41, 36, .35); border-radius: 0;
+  resize: vertical; transition: border-color .3s;
+}
+.field input:focus, .field textarea:focus { outline: 0; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.field ::placeholder { color: var(--soft); opacity: .7; font-size: 14px; }
+.choice { margin-bottom: 34px; }
+.choice label { position: relative; display: inline-block; margin: 4px 12px; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.choice label span { display: block; padding: 2px 0; border-bottom: 1px solid transparent; transition: border-color .3s; }
+.choice label:hover span { border-bottom-color: rgba(42, 41, 36, .35); }
+.choice input:checked + span { font-weight: 700; border-bottom-color: var(--ink); }
+.choice input:focus-visible + span { outline: 1px solid var(--ink); outline-offset: 4px; }
+.send { font-size: 13px; text-transform: uppercase; letter-spacing: .24em; padding: 10px 0; margin: 6px 0 18px; }
+.send:hover, .send:focus-visible { font-weight: 700; }
+.send:disabled { opacity: .5; cursor: default; }
+.rsvp__status:focus { outline: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Lista de bodas ---------- */
+.page-name { position: absolute; top: 24px; left: var(--pad); z-index: 5; }
+.list-intro { padding-bottom: 100px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 7vw, 110px); max-width: 860px; margin: 0 auto; padding: 0 var(--pad); text-align: center; }
+.pair img { height: auto; aspect-ratio: 4 / 5; margin-bottom: 34px; }
+.pair .title { margin-bottom: 16px; }
+.pair .prose { max-width: 320px; margin: 0 auto; }
 
 /* ---------- Pie ---------- */
 .footer { text-align: center; padding: 40px var(--pad) 90px; }
@@ -103,6 +143,8 @@ em { font-style: italic; }
   .text-block--tight { padding-top: 64px; padding-bottom: 110px; }
   .strip--inset { width: 72%; }
   .wide-photo img { aspect-ratio: 4 / 5; }
-  .split { grid-template-columns: 1fr; }
+  .pair { grid-template-columns: 1fr; gap: 72px; padding: 0 28px; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .choice label { margin: 4px 7px; }
   .split__photo { height: 75vh; }
 }

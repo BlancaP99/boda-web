@@ -7,8 +7,8 @@
   <meta name="description" content="Boda de Blanca Palazuelo y Béla von Ullmann · Palacio de Galiana, Toledo · 23 de octubre de 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
       <li><a href="#boda">La boda</a></li>
       <li><a href="#fin-de-semana">El fin de semana</a></li>
       <li><a href="#toledo">Toledo</a></li>
+      <li><a href="lista-de-bodas.html">Lista de bodas</a></li>
       <li><a href="#confirmar">Confirmar</a></li>
     </ol>
   </nav>
@@ -76,10 +77,38 @@
       <div class="split__paper">
         <div class="text-block text-block--tight">
           <h2 class="title">El fin de semana</h2>
-          <p class="day"><em>Jueves</em><br>Cóctel en el Cigarral de los Menores y cena en La Ermita.</p>
-          <p class="day"><em>Viernes</em><br>Un paseo por Toledo por la mañana y preboda en el Cigarral El Carmen.</p>
-          <p class="day"><em>Sábado</em><br>La boda.</p>
-          <p class="day"><em>Domingo</em><br>Comida de despedida en El Cardenal.</p>
+          <!-- HORAS PROVISIONALES: cambiar cuando estén confirmadas (salvo 17:00 y 04:00) -->
+          <div class="day">
+            <h3><em>Jueves 21</em></h3>
+            <dl>
+              <div><dt>19:30</dt><dd>Cóctel en el Cigarral de los Menores</dd></div>
+              <div><dt>21:30</dt><dd>Cena en La Ermita</dd></div>
+            </dl>
+          </div>
+          <div class="day">
+            <h3><em>Viernes 22</em></h3>
+            <dl>
+              <div><dt>11:00</dt><dd>Paseo por Toledo</dd></div>
+              <div><dt>20:30</dt><dd>Preboda en el Cigarral El Carmen</dd></div>
+            </dl>
+          </div>
+          <div class="day">
+            <h3><em>Sábado 23</em></h3>
+            <dl>
+              <div><dt>17:00</dt><dd>Ceremonia</dd></div>
+              <div><dt>18:30</dt><dd>Cóctel en Galiana</dd></div>
+              <div><dt>21:00</dt><dd>Cena</dd></div>
+              <div><dt>00:00</dt><dd>Fiesta</dd></div>
+              <div><dt>04:00</dt><dd>Últimos autobuses</dd></div>
+            </dl>
+          </div>
+          <div class="day">
+            <h3><em>Domingo 24</em></h3>
+            <dl>
+              <div><dt>14:00</dt><dd>Comida en El Cardenal</dd></div>
+            </dl>
+          </div>
+          <p class="note"><em>Horarios orientativos, os los confirmaremos más adelante.</em></p>
         </div>
       </div>
     </section>
@@ -95,9 +124,61 @@
     </section>
 
     <!-- Confirmar -->
-    <section class="text-block" id="confirmar">
+    <section class="text-block rsvp" id="confirmar">
       <h2 class="title">Confirmar asistencia</h2>
-      <p class="date"><em>Muy pronto podréis confirmar aquí.</em></p>
+      <form id="rsvp-form">
+        <label class="field">
+          <span>Nombre y apellidos</span>
+          <input type="text" name="nombre" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span>Correo electrónico</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+
+        <fieldset class="choice">
+          <legend>¿Vendréis?</legend>
+          <label><input type="radio" name="asistencia" value="Sí" required><span>Sí, allí estaremos</span></label>
+          <label><input type="radio" name="asistencia" value="No"><span>No podremos ir</span></label>
+        </fieldset>
+
+        <!-- Solo se ve si la respuesta es sí -->
+        <fieldset class="only-yes" id="only-yes" hidden disabled>
+          <legend class="sr-only">Detalles de la asistencia</legend>
+          <fieldset class="choice">
+            <legend>¿Qué días?</legend>
+            <label><input type="checkbox" name="dias" value="Jueves"><span>Jueves</span></label>
+            <label><input type="checkbox" name="dias" value="Viernes"><span>Viernes</span></label>
+            <label><input type="checkbox" name="dias" value="Sábado" checked><span>Sábado</span></label>
+            <label><input type="checkbox" name="dias" value="Domingo"><span>Domingo</span></label>
+          </fieldset>
+          <label class="field">
+            <span>¿Quién te acompaña?</span>
+            <input type="text" name="acompanantes" placeholder="Nombres y apellidos">
+          </label>
+          <fieldset class="choice">
+            <legend>¿Necesitáis autobús el sábado?</legend>
+            <label><input type="radio" name="autobus" value="Sí"><span>Sí</span></label>
+            <label><input type="radio" name="autobus" value="No"><span>No</span></label>
+          </fieldset>
+          <label class="field">
+            <span>Alergias o dieta especial</span>
+            <input type="text" name="alergias">
+          </label>
+          <label class="field">
+            <span>Una canción que no puede faltar</span>
+            <input type="text" name="cancion">
+          </label>
+        </fieldset>
+
+        <label class="field">
+          <span>¿Quieres decirnos algo?</span>
+          <textarea name="mensaje" rows="3"></textarea>
+        </label>
+        <button class="send" type="submit">Enviar</button>
+        <p class="note"><em>Solo usaremos estos datos para organizar la boda.</em></p>
+      </form>
+      <p class="rsvp__status" id="rsvp-status" role="status" tabindex="-1"></p>
     </section>
   </main>
 
@@ -106,6 +187,6 @@
     <p class="date"><em>Toledo, 23 de octubre de 2027</em></p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

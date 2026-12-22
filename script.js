@@ -12,8 +12,8 @@ menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMen
 document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 // Confirmar asistencia
-// Dirección que recibirá las respuestas. Mientras esté vacía, no se envía ni se guarda nada.
-const RSVP_ENDPOINT = "";
+// Script de la hoja de Google "Confirmaciones boda Blanca y Béla" (copia en google-sheet.gs).
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxyd3qknChCy3jSHBPld06ZIe_RV8_47G943MGA4nKts-UZe4gU9-go-W007xoIfhfI/exec";
 const form = document.getElementById("rsvp-form");
 if (form) {
   const onlyYes = document.getElementById("only-yes");
@@ -36,8 +36,8 @@ if (form) {
     const btn = form.querySelector(".send");
     btn.disabled = true;
     try {
-      const res = await fetch(RSVP_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(res.status);
+      const res = await fetch(RSVP_ENDPOINT, { method: "POST", body: new URLSearchParams(data) });
+      if (!res.ok || !(await res.json()).ok) throw new Error(res.status);
       form.hidden = true;
       say(yes ? "Gracias. Nos vemos en Toledo." : "Gracias por avisarnos. Os echaremos de menos.");
     } catch {

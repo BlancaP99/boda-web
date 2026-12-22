@@ -175,6 +175,8 @@
           <span>¿Quieres decirnos algo?</span>
           <textarea name="mensaje" rows="3"></textarea>
         </label>
+        <!-- campo trampa para robots -->
+        <div class="sr-only" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>
         <button class="send" type="submit">Enviar</button>
         <p class="note"><em>Solo usaremos estos datos para organizar la boda.</em></p>
       </form>
@@ -187,6 +189,6 @@
     <p class="date"><em>Toledo, 23 de octubre de 2027</em></p>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

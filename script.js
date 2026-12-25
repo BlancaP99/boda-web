@@ -47,3 +47,49 @@ if (form) {
     }
   });
 }
+
+// Fin de semana: elegir un día cambia la foto y el plan
+const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+function showDay(tab, focus) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).classList.toggle("is-on", on);
+    document.querySelector(`.weekend__photos [data-day="${t.dataset.day}"]`).classList.toggle("is-on", on);
+  });
+  if (focus) tab.focus();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => showDay(tab));
+  tab.addEventListener("keydown", e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) showDay(tabs[(i + step + tabs.length) % tabs.length], true);
+  });
+});
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Aparición suave: solo lo que aún no se ve
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); seen.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".text-block:not(.rsvp) > *, .tall-photo img, .wide-photo img, .schedule__day > *, .gifts section").forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("reveal"); seen.observe(el); }
+    });
+  }
+  // Las franjas de Galiana se mueven un poco al bajar
+  const strips = document.querySelector(".strips");
+  if (strips) {
+    let waiting = false;
+    const move = () => {
+      waiting = false;
+      const r = strips.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      strips.style.setProperty("--mover", (p * 12).toFixed(2) + "%");
+    };
+    addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(move); } }, { passive: true });
+    move();
+  }
+}

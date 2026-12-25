@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+<!-- Generado con build.js: los cambios se hacen allí -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,123 +8,124 @@
   <meta name="description" content="Boda de Blanca Palazuelo y Béla von Ullmann · Palacio de Galiana, Toledo · 23 de octubre de 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
-
   <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu">Menú</button>
 
   <nav class="menu" id="menu" aria-hidden="true">
     <button class="menu__close" id="menu-close">Cerrar</button>
     <ol>
-      <li><a href="#galiana">Galiana</a></li>
-      <li><a href="#boda">La boda</a></li>
-      <li><a href="#fin-de-semana">El fin de semana</a></li>
-      <li><a href="#toledo">Toledo</a></li>
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <li><a href="index.html#boda">La boda</a></li>
+      <li><a href="fin-de-semana.html">El fin de semana</a></li>
+      <li><a href="toledo.html">Toledo y Galiana</a></li>
       <li><a href="lista-de-bodas.html">Lista de bodas</a></li>
-      <li><a href="#confirmar">Confirmar</a></li>
+      <li><a href="confirmar.html">Confirmar</a></li>
     </ol>
   </nav>
 
   <main>
-    <!-- Portada -->
     <section class="hero" id="inicio">
       <div class="hero__paper">
         <h1 class="name">Blanca &amp; Béla</h1>
         <figure class="framed">
           <img src="assets/fotos/musgo-flores.jpg" alt="">
-          <figcaption>Palacio de Galiana, Toledo<br>23 de octubre de 2027</figcaption>
+          <figcaption><strong>23 de octubre de 2027</strong><br>Palacio de Galiana, Toledo</figcaption>
         </figure>
       </div>
-      <figure class="hero__photo">
-        <img src="assets/fotos/toledo-arco.jpg" alt="Toledo desde el puente de San Martín">
-      </figure>
+      <figure class="hero__photo"><img src="assets/fotos/cigarral-toledo.jpg" alt="Toledo visto desde un cigarral"></figure>
     </section>
 
-    <!-- Nos casamos -->
     <section class="text-block">
       <h2 class="title">Nos casamos</h2>
-      <p class="prose">Queremos compartir con vosotros un fin de semana en Toledo, una ciudad que guarda siglos de historia en cada calle. Unos días para celebrar, pasear despacio y estar juntos. Aquí iremos dejando todo lo que necesitáis saber.</p>
+      <p class="prose">Queremos compartir con vosotros un fin de semana en Toledo, una ciudad que guarda siglos de historia en cada calle. Unos días para celebrar, pasear despacio y estar juntos.</p>
     </section>
 
-    <!-- Galiana -->
     <section class="galiana" id="galiana">
-      <div class="strips" aria-hidden="true">
-        <div class="strip strip--inset" style="--y: 8%"></div>
-        <div class="strip strip--wide"  style="--y: 52%"></div>
-        <div class="strip strip--inset" style="--y: 92%"></div>
+      <div class="strips" aria-hidden="true" style="--foto: url('assets/fotos/galiana-arcos.jpg')">
+        <div class="strip strip--inset" style="--y: 6%"></div>
+        <div class="strip strip--wide" style="--y: 47%"></div>
+        <div class="strip strip--inset" style="--y: 88%"></div>
       </div>
       <div class="text-block text-block--tight">
         <h2 class="title">Galiana</h2>
-        <p class="prose">A orillas del Tajo, donde según la tradición el rey Al-Mamún tuvo en el siglo XI su almunia de huertas y jardines, se levanta el Palacio de Galiana. Su arquitectura mudéjar, de ladrillo, yeserías y arcos lobulados, une la tradición islámica y la cristiana de Toledo.</p>
-        <p class="prose">Su nombre viene de una leyenda medieval, la de la princesa Galiana. Estuvo en ruinas hasta que, en 1959, Carmen Marañón y Alejandro Fernández de Araoz lo devolvieron a la vida, y con ellos nació el jardín de cipreses y hiedra en el que celebraremos.</p>
+        <p class="prose">A orillas del Tajo, entre cipreses y hiedra, se levanta el Palacio de Galiana. Ladrillo, yeserías y arcos lobulados de un Toledo donde se cruzaban tres culturas. Aquí lo celebraremos.</p>
+        <a class="more" href="toledo.html#galiana">Su historia</a>
       </div>
     </section>
 
-    <!-- La boda -->
     <section class="boda" id="boda">
-      <figure class="wide-photo"><img src="assets/fotos/jardin-mesas.jpg" alt=""></figure>
+      <figure class="tall-photo"><img src="assets/fotos/galiana-jardin.jpg" alt="Jardín y torres del Palacio de Galiana"></figure>
       <div class="text-block text-block--tight">
         <h2 class="title">La boda</h2>
-        <p class="date"><em>Sábado, 23 de octubre de 2027</em></p>
+        <p class="lead"><strong>Sábado, 23 de octubre de 2027</strong></p>
         <p class="prose">La ceremonia será a las cinco de la tarde en Toledo. Después, cóctel, cena y fiesta en el Palacio de Galiana. Habrá autobuses de vuelta a la ciudad hasta las cuatro de la madrugada.</p>
       </div>
     </section>
 
-    <!-- El fin de semana -->
-    <section class="split" id="fin-de-semana">
-      <figure class="split__photo"><img src="assets/fotos/musgo.jpg" alt=""></figure>
-      <div class="split__paper">
-        <div class="text-block text-block--tight">
-          <h2 class="title">El fin de semana</h2>
-          <!-- HORAS PROVISIONALES: cambiar cuando estén confirmadas (salvo 17:00 y 04:00) -->
-          <div class="day">
-            <h3><em>Jueves 21</em></h3>
-            <dl>
-              <div><dt>19:30</dt><dd>Cóctel en el Cigarral de los Menores</dd></div>
-              <div><dt>21:30</dt><dd>Cena en La Ermita</dd></div>
-            </dl>
-          </div>
-          <div class="day">
-            <h3><em>Viernes 22</em></h3>
-            <dl>
-              <div><dt>11:00</dt><dd>Paseo por Toledo</dd></div>
-              <div><dt>20:30</dt><dd>Preboda en el Cigarral El Carmen</dd></div>
-            </dl>
-          </div>
-          <div class="day">
-            <h3><em>Sábado 23</em></h3>
-            <dl>
-              <div><dt>17:00</dt><dd>Ceremonia</dd></div>
-              <div><dt>18:30</dt><dd>Cóctel en Galiana</dd></div>
-              <div><dt>21:00</dt><dd>Cena</dd></div>
-              <div><dt>00:00</dt><dd>Fiesta</dd></div>
-              <div><dt>04:00</dt><dd>Últimos autobuses</dd></div>
-            </dl>
-          </div>
-          <div class="day">
-            <h3><em>Domingo 24</em></h3>
-            <dl>
-              <div><dt>14:00</dt><dd>Comida en El Cardenal</dd></div>
-            </dl>
-          </div>
-          <p class="note"><em>Horarios orientativos, os los confirmaremos más adelante.</em></p>
+    <!-- Cada día cambia la foto y el plan -->
+    <section class="weekend" id="fin-de-semana">
+      <div class="weekend__photos" aria-hidden="true">
+        <img src="assets/fotos/cigarral-toledo.jpg" alt="" data-day="jueves" class="is-on">
+        <img src="assets/fotos/toledo-murallas.jpg" alt="" data-day="viernes">
+        <img src="assets/fotos/galiana-arcos.jpg" alt="" data-day="sabado">
+        <img src="assets/fotos/toledo-puerta.jpg" alt="" data-day="domingo">
+      </div>
+      <div class="weekend__paper">
+        <h2 class="title">El fin de semana</h2>
+        <div class="tabs" role="tablist" aria-label="Días">
+          <button role="tab" id="tab-jueves" aria-controls="plan-jueves" aria-selected="true" data-day="jueves"><span class="tabs__num">21</span><span class="tabs__day">Jueves</span></button>
+          <button role="tab" id="tab-viernes" aria-controls="plan-viernes" aria-selected="false" tabindex="-1" data-day="viernes"><span class="tabs__num">22</span><span class="tabs__day">Viernes</span></button>
+          <button role="tab" id="tab-sabado" aria-controls="plan-sabado" aria-selected="false" tabindex="-1" data-day="sabado"><span class="tabs__num">23</span><span class="tabs__day">Sábado</span></button>
+          <button role="tab" id="tab-domingo" aria-controls="plan-domingo" aria-selected="false" tabindex="-1" data-day="domingo"><span class="tabs__num">24</span><span class="tabs__day">Domingo</span></button>
         </div>
+        <div class="panels">
+        <div class="panel is-on" role="tabpanel" id="plan-jueves" aria-labelledby="tab-jueves">
+          <h3>Bienvenida</h3>
+          <dl class="plans">
+            <div><dt>19:30</dt><dd><strong>Cóctel</strong><span>Cigarral de los Menores</span></dd></div>
+            <div><dt>21:30</dt><dd><strong>Cena</strong><span>La Ermita</span></dd></div>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="plan-viernes" aria-labelledby="tab-viernes">
+          <h3>Toledo y preboda</h3>
+          <dl class="plans">
+            <div><dt>11:00</dt><dd><strong>Paseo por la ciudad</strong><span>Casco histórico</span></dd></div>
+            <div><dt>20:30</dt><dd><strong>Preboda</strong><span>Cigarral El Carmen</span></dd></div>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="plan-sabado" aria-labelledby="tab-sabado">
+          <h3>La boda</h3>
+          <dl class="plans">
+            <div><dt>17:00</dt><dd><strong>Ceremonia</strong><span>Iglesia por confirmar</span></dd></div>
+            <div><dt>18:30</dt><dd><strong>Cóctel</strong><span>Palacio de Galiana</span></dd></div>
+            <div><dt>21:00</dt><dd><strong>Cena</strong><span>Palacio de Galiana</span></dd></div>
+            <div><dt>00:00</dt><dd><strong>Fiesta</strong><span>Palacio de Galiana</span></dd></div>
+            <div><dt>04:00</dt><dd><strong>Últimos autobuses</strong><span>Vuelta a Toledo</span></dd></div>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="plan-domingo" aria-labelledby="tab-domingo">
+          <h3>Despedida</h3>
+          <dl class="plans">
+            <div><dt>14:00</dt><dd><strong>Comida</strong><span>El Cardenal</span></dd></div>
+          </dl>
+        </div>
+        </div>
+        <a class="more weekend__more" href="fin-de-semana.html">Horario completo</a>
+        <p class="note">Horarios orientativos, os los confirmaremos más adelante.</p>
       </div>
     </section>
 
-    <!-- Toledo -->
-    <section class="text-block toledo" id="toledo">
-      <figure class="framed framed--small">
-        <img src="assets/fotos/sombra.jpg" alt="">
-      </figure>
+    <section class="text-block" id="toledo">
       <h2 class="title">Toledo</h2>
-      <p class="prose">Cristianos, musulmanes y judíos convivieron durante siglos en sus calles, y la ciudad guarda sus huellas en sinagogas, mezquitas, iglesias mudéjares y en su catedral. Es Patrimonio de la Humanidad desde 1987.</p>
-      <p class="prose">Está a treinta y tres minutos de Madrid en tren desde Atocha, o a una hora en coche. Muy pronto os recomendaremos aquí dónde dormir.</p>
+      <p class="prose">Cristianos, musulmanes y judíos convivieron durante siglos en sus calles. Es Patrimonio de la Humanidad y está a treinta y tres minutos de Madrid en tren.</p>
+      <a class="more" href="toledo.html">Descubrir la ciudad</a>
     </section>
 
-    <!-- Confirmar -->
+    <figure class="wide-photo"><img src="assets/fotos/toledo-arco.jpg" alt="Toledo desde el puente de San Martín"></figure>
+
     <section class="text-block rsvp" id="confirmar">
       <h2 class="title">Confirmar asistencia</h2>
       <form id="rsvp-form">
@@ -178,7 +180,7 @@
         <!-- campo trampa para robots -->
         <div class="sr-only" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>
         <button class="send" type="submit">Enviar</button>
-        <p class="note"><em>Solo usaremos estos datos para organizar la boda.</em></p>
+        <p class="note">Solo usaremos estos datos para organizar la boda.</p>
       </form>
       <p class="rsvp__status" id="rsvp-status" role="status" tabindex="-1"></p>
     </section>
@@ -186,9 +188,9 @@
 
   <footer class="footer">
     <p class="name">Blanca &amp; Béla</p>
-    <p class="date"><em>Toledo, 23 de octubre de 2027</em></p>
+    <p class="soft">Toledo, 23 de octubre de 2027</p>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

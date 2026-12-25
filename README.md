@@ -2,27 +2,17 @@
 
 23 · 10 · 2027 · Palacio de Galiana, Toledo
 
-Web estática (HTML + CSS + un poco de JS), con el estilo del save the date.
+Web estática. Se publica sola en GitHub Pages al subir a `main`.
 
-## Verla en local
-
-```
-node serve.js
-```
-
-y abrir http://localhost:5173
-
-## Archivos
-
-- `index.html`: contenido
-- `styles.css`: estilo (colores y tipos arriba del todo)
-- `script.js`: cuenta atrás
-- `assets/save-the-date.webp`: save the date; de aquí sale la franja de torres
+- `build.js`: textos, horarios, regalos y menú. Tras cambiarlo: `node build.js` (genera los .html)
+- `_formulario.html`: formulario de confirmación, se usa en la portada y en `confirmar.html`
+- `styles.css`, `script.js`: estilo y comportamiento (sube `V` en `build.js` al cambiarlos)
+- `google-sheet.gs`: copia del script que guarda las respuestas en la hoja de Google
+- `node serve.js`: verla en http://localhost:5173
 
 ## Pendiente
 
-- Tipografía definitiva del save the date (ahora es Gloock, provisional)
-- Ilustración del palacio sin texto, para usarla entera
-- Dirección de la iglesia, hoteles, autobuses
-- Formulario de confirmación (RSVP)
-- Publicar con el dominio
+- Horas reales, iglesia, hoteles y paradas de autobús
+- Regalos reales
+- Permiso de los fotógrafos o fotos propias
+- Dominio

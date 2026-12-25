@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+<!-- Generado con build.js: los cambios se hacen allí -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,57 +8,69 @@
   <meta name="description" content="Boda de Blanca Palazuelo y Béla von Ullmann · Palacio de Galiana, Toledo · 23 de octubre de 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
-
+  <a class="name page-name" href="index.html">Blanca &amp; Béla</a>
   <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu">Menú</button>
 
   <nav class="menu" id="menu" aria-hidden="true">
     <button class="menu__close" id="menu-close">Cerrar</button>
     <ol>
-      <li><a href="index.html#galiana">Galiana</a></li>
+      <li><a href="index.html">Inicio</a></li>
       <li><a href="index.html#boda">La boda</a></li>
-      <li><a href="index.html#fin-de-semana">El fin de semana</a></li>
-      <li><a href="index.html#toledo">Toledo</a></li>
-      <li><a href="lista-de-bodas.html">Lista de bodas</a></li>
-      <li><a href="index.html#confirmar">Confirmar</a></li>
+      <li><a href="fin-de-semana.html">El fin de semana</a></li>
+      <li><a href="toledo.html">Toledo y Galiana</a></li>
+      <li><a href="lista-de-bodas.html" aria-current="page">Lista de bodas</a></li>
+      <li><a href="confirmar.html">Confirmar</a></li>
     </ol>
   </nav>
 
-  <a class="name page-name" href="index.html">Blanca &amp; Béla</a>
-
   <main>
-    <section class="text-block list-intro">
+    <section class="text-block page-intro">
       <h1 class="title">Lista de bodas</h1>
-      <p class="prose">Que vengáis a Toledo a celebrarlo con nosotros es el mejor regalo. Si además queréis tener un detalle, nos haría mucha ilusión que fuera para algo que recordemos siempre.</p>
+      <p class="prose">Que vengáis a Toledo es el mejor regalo. Si además queréis tener un detalle con nosotros, estas son algunas cosas que nos hacen ilusión.</p>
     </section>
 
-    <section class="pair">
-      <article>
-        <img src="assets/fotos/sombra.jpg" alt="">
+    <div class="gifts">
+      <section>
         <h2 class="title">El viaje</h2>
-        <p class="prose">Una cena, una excursión o una noche más en nuestra luna de miel.</p>
-      </article>
-      <article>
-        <img src="assets/fotos/jardin-mesas.jpg" alt="">
+        <p class="soft">Nos vamos tres semanas a Japón.</p>
+        <ul>
+          <li><strong>Una cena en Kioto</strong><span>Para dos, junto al río Kamo</span><b>120 €</b></li>
+          <li><strong>Noche en un ryokan</strong><span>Con baño termal y desayuno</span><b>240 €</b></li>
+          <li><strong>Tren a los Alpes japoneses</strong><span>Dos billetes de ida y vuelta</span><b>160 €</b></li>
+          <li><strong>Clase de cerámica</strong><span>Una mañana en un taller de Mashiko</span><b>90 €</b></li>
+          <li><strong>Entradas a las islas del arte</strong><span>Naoshima y Teshima</span><b>70 €</b></li>
+        </ul>
+      </section>
+      <section>
         <h2 class="title">La casa</h2>
-        <p class="prose">Una pieza para la mesa, las paredes o el jardín de nuestra casa.</p>
-      </article>
-    </section>
+        <p class="soft">Estamos montando nuestra primera casa.</p>
+        <ul>
+          <li><strong>Vajilla de Talavera</strong><span>Un servicio para dos</span><b>110 €</b></li>
+          <li><strong>Copas de vino</strong><span>Juego de seis, sopladas a mano</span><b>85 €</b></li>
+          <li><strong>Mantelería de lino</strong><span>Mantel y ocho servilletas</span><b>150 €</b></li>
+          <li><strong>Lámpara para el salón</strong><span>Una parte de la que nos gusta</span><b>100 €</b></li>
+          <li><strong>Un olivo</strong><span>Para la terraza</span><b>60 €</b></li>
+        </ul>
+      </section>
+    </div>
 
     <section class="text-block">
       <h2 class="title">Cómo hacerlo</h2>
-      <p class="prose">Muy pronto os contaremos aquí cómo participar. Si tenéis cualquier duda, escribidnos o llamadnos.</p>
+      <p class="prose">Elegid lo que más os guste, entero o a medias con alguien, o la cantidad que queráis. Os daremos los datos para la transferencia en persona o por mensaje. Poned en el concepto vuestro nombre y el regalo.</p>
     </section>
+
+    <figure class="wide-photo"><img src="assets/fotos/jardin-mesas.jpg" alt=""></figure>
   </main>
 
   <footer class="footer">
     <p class="name">Blanca &amp; Béla</p>
-    <p class="date"><em>Toledo, 23 de octubre de 2027</em></p>
+    <p class="soft">Toledo, 23 de octubre de 2027</p>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

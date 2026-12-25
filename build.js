@@ -1,7 +1,7 @@
 // Genera las páginas HTML: node build.js
 // Cambia aquí textos, horarios y regalos. No edites a mano los .html (salvo _formulario.html).
 const fs = require("fs");
-const V = 13; // súbelo con cada cambio de styles.css o script.js
+const V = 14; // súbelo con cada cambio de styles.css o script.js
 
 // HORAS PROVISIONALES, salvo las 17:00 y las 04:00 del sábado
 const dias = [
@@ -102,7 +102,7 @@ pagina("index.html", "Blanca &amp; Béla · 23.10.2027", `    <section class="he
       <div class="hero__paper">
         <h1 class="name">Blanca &amp; Béla</h1>
         <figure class="framed">
-          ${foto("musgo-flores")}
+          ${foto("blanca-bela", "Blanca y Béla")}
           <figcaption><strong>23 de octubre de 2027</strong><br>Palacio de Galiana, Toledo</figcaption>
         </figure>
       </div>

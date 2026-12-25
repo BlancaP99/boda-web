@@ -72,8 +72,6 @@ strong, b { font-weight: 700; }
 .framed figcaption { margin-top: 18px; font-size: 12px; line-height: 1.8; color: var(--soft); }
 .framed strong { color: var(--ink); }
 .hero__photo { height: 100%; overflow: hidden; }
-.hero__photo img { animation: acercar 14s ease-out both; }
-@keyframes acercar { from { transform: scale(1.08); } to { transform: none; } }
 
 /* ---------- Galiana (Eyes) ---------- */
 .galiana { padding-top: 60px; }

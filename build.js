@@ -106,7 +106,7 @@ pagina("index.html", "Blanca &amp; Béla · 23.10.2027", `    <section class="he
           <figcaption><strong>23 de octubre de 2027</strong><br>Palacio de Galiana, Toledo</figcaption>
         </figure>
       </div>
-      <figure class="hero__photo">${foto("cigarral-toledo", "Toledo visto desde un cigarral")}</figure>
+      <figure class="hero__photo">${foto("galiana-paseo", "Paseo de cipreses del Palacio de Galiana")}</figure>
     </section>
 
     <section class="text-block">
